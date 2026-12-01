@@ -1,0 +1,335 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="asis" name="AS-IS Context">
+    <mxGraphModel dx="2000" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="RetailCore — AS-IS контекст (фактическое состояние). Источники: S3 диаграмма, S9 код, S1 S2 S5 S7 S8 интервью" style="text;html=1;fontSize=15;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="950" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Акторы -->
+        <mxCell id="a_client" value="Клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="160" width="30" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_ops" value="Оператор&lt;br&gt;поддержки" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="390" width="30" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_logops" value="Операционный&lt;br&gt;блок логистики" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="860" width="30" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_biz" value="Бизнес-пользователи" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="10" width="30" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_mp" value="&lt;b&gt;Маркетплейсы&lt;/b&gt;&lt;br&gt;спецстатусы для 2 МП [S5]; рассинхрон [S2] ⚠ PZ-05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="250" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Граница -->
+        <mxCell id="onprem" value="Контур RetailCore — собственный ЦОД, физические серверы, ресурсы на пределе (C-06)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="150" y="100" width="1450" height="1140" as="geometry"/>
+        </mxCell>
+
+        <!-- Левая колонка -->
+        <mxCell id="c_channels" value="&lt;b&gt;Интернет-магазин и мобильное приложение&lt;/b&gt;&lt;br&gt;разные ветки обработки [S5]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="150" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_lk" value="ЛК, письма, витрина статусов&lt;br&gt;&lt;i&gt;источник данных не установлен; расходится с оператором [S2]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="170" y="250" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_admin" value="&lt;b&gt;Admin / Support tools&lt;/b&gt;&lt;br&gt;ручной технический статус, флаги, повторная проверка [S2][S5] ⚠ PZ-03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="170" y="370" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_crm" value="CRM поддержки&lt;br&gt;&lt;i&gt;нет на S3 [S2]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="170" y="490" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Монолит -->
+        <mxCell id="mono" value="Java-монолит — центральный оркестратор [S5] ⚠ PZ-01" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="700" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_api" value="&lt;b&gt;Checkout / Order API&lt;/b&gt;&lt;br&gt;+ старые API маркетплейсов [S5]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="170" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_proc" value="&lt;b&gt;Order Processing&lt;/b&gt;&lt;br&gt;OrderProcessingService&lt;br&gt;длинная транзакция [S5]; нет компенсаций и идемпотентности [S9] ⚠ PZ-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="650" y="165" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_pay" value="&lt;b&gt;Payment Orchestration&lt;/b&gt;&lt;br&gt;свои переходы статусов [S5] ⚠ PZ-09" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="900" y="165" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_pricing" value="&lt;b&gt;Pricing и Promo&lt;/b&gt;&lt;br&gt;3 механизма цены, legacy.rules, хардкод +49 МП / +350 регион [S5][S9] ⚠ PZ-12 PZ-13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="420" y="270" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_status" value="&lt;b&gt;Status Management&lt;/b&gt;&lt;br&gt;OrderStatusService&lt;br&gt;один из 8 писателей статуса ⚠ PZ-02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="650" y="300" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_route" value="&lt;b&gt;Delivery Routing&lt;/b&gt;&lt;br&gt;RouteRule по 3 факторам из 6+ [S7][S9]; тихий defaultRule ⚠ PZ-04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="900" y="275" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_api_old" value="&lt;b&gt;Пост-обработка&lt;/b&gt;&lt;br&gt;повторная оплата, частичная отмена, перевыставление резерва, split [S2][S5][S7]&lt;br&gt;&lt;i&gt;реализация не локализована&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="410" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_sql" value="&lt;b&gt;LegacySqlExecutor&lt;/b&gt;&lt;br&gt;прямой Oracle-SQL в обход репозиториев [S9]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="650" y="420" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_notify" value="&lt;b&gt;Уведомления&lt;/b&gt;&lt;br&gt;частично асинхронно [S5]; нет на S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="900" y="420" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_obs" value="Логи монолита без сквозного correlation id; история заказа восстанавливается вручную [S5] ⚠ PZ-11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="650" y="540" width="430" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Сервисы вокруг ядра -->
+        <mxCell id="s_promo" value="&lt;b&gt;Внешний promo-сервис&lt;/b&gt;&lt;br&gt;не во всех сценариях [S5][S9]; нет на S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="130" width="230" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_avail" value="&lt;b&gt;Сервис наличия&lt;/b&gt;&lt;br&gt;синхронно в checkout [S5]; нет на S3 и в S9&lt;br&gt;&lt;i&gt;технология — GAP-31&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="220" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_broker" value="&lt;b&gt;Брокер сообщений&lt;/b&gt;&lt;br&gt;at-least-once; дедупликация разная [S7] ⚠ PZ-10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="320" width="230" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_batch" value="&lt;b&gt;Batch и периодические джобы&lt;/b&gt;&lt;br&gt;polling таблиц, пакетные выгрузки партнёрам, повтор доставки +10 мин [S7][S9] ⚠ PZ-10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="410" width="230" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_net" value="&lt;b&gt;.NET integration service&lt;/b&gt;&lt;br&gt;партнёрские интеграции; INT_ORDER_EXPORT; никто не уверен, что может трогать [S5]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="520" width="230" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_bi" value="&lt;b&gt;Внутренние BI / отчёты&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="130" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_py" value="&lt;b&gt;Python analytics jobs&lt;/b&gt;&lt;br&gt;источники: SQL Oracle, staging, API сервисов, CSV; 3 почти канонические модели; нет lineage [S8] ⚠ PZ-06" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="220" width="190" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_csv" value="CSV-файлы других систем [S8]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="380" width="190" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_obs" value="Метрики, центральные логи, алерты — только у новых сервисов [S5]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="460" width="190" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Oracle -->
+        <mxCell id="ora" value="Oracle — 7 ролей: хранилище, бизнес-логика (половина логики [S5]), конфигурация, интеграционная шина, аналитический источник, операторский интерфейс, транзакционный центр checkout ⚠ PZ-07; десятки ТБ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3eef7;strokeColor=#9673a6;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="690" width="1410" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_orders" value="ORDERS, служебные таблицы&lt;br&gt;&lt;i&gt;заказ, резерв, payment_session_id, delivery_partner&lt;/i&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="190" y="750" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_status" value="Статусы, история, технические состояния ⚠ PZ-02" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="750" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_export" value="INT_ORDER_EXPORT, staging и shared tables ⚠ PZ-07" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="650" y="750" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_retry" value="RETRY_DELIVERY_QUEUE ⚠ PZ-10" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="880" y="750" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_pkg" value="legacy_promo_pkg, процедуры и пакеты PL/SQL ⚠ PZ-07 PZ-13" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="750" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_cfg" value="Конфигурация: коэффициенты, адм. флаги, приоритеты партнёров, регион. исключения ⚠ PZ-12" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="750" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_logref" value="Справочники и технические таблицы логистики [S7]" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="190" y="900" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_jobs" value="&lt;b&gt;Ночные SQL-скрипты и batch-процедуры&lt;/b&gt;&lt;br&gt;переходы статусов по расписанию [S5]; доступность маршрутов [S7] ⚠ GAP-29" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="520" y="910" width="340" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_vitr" value="Витрины и staging аналитики; долгие отчёты в пиковые окна [S8]" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="890" y="900" width="320" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_hist" value="История заказов, платёжных и логистических событий — десятки ТБ, архивирование частичное (C-07)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="190" y="1060" width="1370" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Внешние справа -->
+        <mxCell id="e_pay" value="&lt;b&gt;Платёжные провайдеры&lt;/b&gt;&lt;br&gt;внешняя зависимость" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="140" width="250" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_del" value="&lt;b&gt;Логистические партнёры&lt;/b&gt;&lt;br&gt;A — синхронный вызов&lt;br&gt;B — пакетная выгрузка&lt;br&gt;C — брокер&lt;br&gt;D — через .NET [S7]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="280" width="250" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_wh" value="Склады / WMS&lt;br&gt;&lt;i&gt;механизм интеграции не установлен (GAP-20)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#999999;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="460" width="250" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Связи: вход -->
+        <mxCell id="r1" value="оформление, статус" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="a_client" target="c_channels">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="create/update, синхр." style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c_channels" target="m_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="заказы, обновления, статусы; исходящие статусы — GAP-21" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;fontSize=10;" edge="1" parent="1" source="e_mp" target="m_api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="m_api" target="m_proc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Цена и промо -->
+        <mxCell id="r5" value="расчёт цены" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_proc" target="m_pricing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" value="calculateDiscount, синхр." style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="m_pricing" target="s_promo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="fallback, урезанные правила [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="m_pricing" target="db_pkg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r8" value="коэффициенты, флаги" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="m_pricing" target="db_cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r9" value="проверка наличия, синхр. [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="m_proc" target="s_avail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r10" value="механизм не установлен" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="s_avail" target="e_wh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Оплата -->
+        <mxCell id="r11" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="m_proc" target="m_pay">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r12" value="createSession, синхр., без идемпотентного ключа" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="m_pay" target="e_pay">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r13" value="подтверждение оплаты — механизм не установлен (H-14)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="e_pay" target="m_pay">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r14" value="свои переходы [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="m_pay" target="db_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Статусы -->
+        <mxCell id="r15" value="setStatus [S9]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_proc" target="m_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r16" value="статусы, история" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_status" target="db_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r17" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="m_api_old" target="m_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r18" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="m_status" target="m_notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r19" value="письма, расходятся с ЛК [S2]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="m_notify" target="t_lk">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r20" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="t_lk" target="a_client">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Доставка -->
+        <mxCell id="r21" value="выбор доставки" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_proc" target="m_route">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r22" value="партнёр A: reserveSlot, синхр.; срок до подтверждения" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="m_route" target="e_del">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r23" value="правила, регион. исключения" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_route" target="db_logref">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r24" value="подтверждения с задержкой; путь не установлен [S7]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="e_del" target="m_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Прямой SQL -->
+        <mxCell id="r25" value="прямой SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="m_proc" target="m_sql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r26" value="INSERT export NEW" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="m_sql" target="db_export">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r27" value="INSERT retry +10 мин" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="m_sql" target="db_retry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r28" value="UPDATE ORDERS в обход" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="m_sql" target="db_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r29" value="save, резерв — длинная транзакция [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="m_proc" target="db_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Асинхронный контур -->
+        <mxCell id="r30" value="обновления статусов, выгрузки, уведомления [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="m_proc" target="s_broker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r31" value="партнёр C" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="s_broker" target="e_del">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r32" value="выгрузки в аналитику" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="s_broker" target="s_py">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r33" value="партнёрские сценарии" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="s_broker" target="s_net">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r34" value="polling очереди" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="s_batch" target="db_retry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r35" value="партнёр B, повторы ведут к дублям [S7]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="s_batch" target="e_del">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r36" value="staging и shared tables" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="s_net" target="db_export">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r37" value="партнёр D" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="s_net" target="e_del">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Скрипты и конфигурация -->
+        <mxCell id="r38" value="переходы статусов по расписанию [S5]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="db_jobs" target="db_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r39" value="доступность маршрутов, ночью [S7]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="db_jobs" target="db_logref">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r40" value="ручные правки приоритетов, ночью, без change process [S7]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="a_logops" target="db_cfg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Аналитика -->
+        <mxCell id="r41" value="прямой SQL, долгие отчёты [S8]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="s_py" target="db_vitr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r42" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="s_csv" target="s_py">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r43" value="отчётные запросы" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="s_bi" target="db_vitr">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r44" value="управленческие отчёты; разные цифры у функций [S1][S8]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="a_biz" target="s_bi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Поддержка -->
+        <mxCell id="r45" value="разбор обращений" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="a_ops" target="t_admin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r46" value="ручной технический статус" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;" edge="1" parent="1" source="t_admin" target="m_status">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r47" value="прямой просмотр атрибутов" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=10;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="t_admin" target="db_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r48" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#999999;" edge="1" parent="1" source="a_ops" target="t_crm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Проблемные зоны -->
+        <mxCell id="plist" value="&lt;b&gt;Проблемные зоны (Task1 + Task2)&lt;/b&gt;&lt;br&gt;PZ-01 Checkout: синхр. вызовы, длинная транзакция&lt;br&gt;PZ-02 Статусы: 8 писателей&lt;br&gt;PZ-03 Ручные операции&lt;br&gt;PZ-04 Логистика и финансы&lt;br&gt;PZ-05 Каналы и маркетплейсы&lt;br&gt;PZ-06 Данные и аналитика&lt;br&gt;PZ-07 Oracle — 7 ролей&lt;br&gt;PZ-08 Процесс изменений&lt;br&gt;PZ-09 Подтверждение оплаты&lt;br&gt;PZ-10 Разнородные интеграции, дубли&lt;br&gt;PZ-11 Нет сквозной наблюдаемости&lt;br&gt;PZ-12 Правила в 6+ местах&lt;br&gt;PZ-13 Fallback без эквивалентности" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fillColor=#fff5f5;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="600" width="270" height="300" as="geometry"/>
+        </mxCell>
+
+        <!-- Легенда -->
+        <mxCell id="legend" value="&lt;b&gt;Легенда:&lt;/b&gt; синий — каналы и брокер · серый — внешние участники · жёлтый — компоненты RetailCore · красный — проблемная зона · фиолетовый — Oracle · толстая красная — синхронный внешний вызов в checkout · красная сплошная — запись состояния в обход единой модели · красный пунктир — интеграция, логика или чтение через БД · серый пунктир — механизм не установлен или элемент отсутствует на S3 · [Sn] — источник" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1270" width="1770" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
